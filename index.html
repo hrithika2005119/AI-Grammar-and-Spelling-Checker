@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Grammar & Spelling Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Grammar & Spelling Checker</h1>
+        <form method="POST">
+            <textarea name="input_text" placeholder="Enter your text here...">{{ request.form.input_text or '' }}</textarea>
+            <div class="buttons">
+                <button type="submit">Check</button>
+                <button type="submit" formaction="/clear" formmethod="post" class="clear">Clear History</button>
+            </div>
+        </form>
+
+        {% if corrected_text %}
+            <div class="result">
+                <h2>✅ Corrected Text:</h2>
+                <p>{{ corrected_text }}</p>
+            </div>
+        {% endif %}
+
+        {% if history is not none and history|length > 0 %}
+            <div class="history">
+                <h2>📜 History</h2>
+                <ul>
+                    {% for item in history %}
+                        <li><strong>Input:</strong> {{ item.input }}<br><strong>Output:</strong> {{ item.output }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

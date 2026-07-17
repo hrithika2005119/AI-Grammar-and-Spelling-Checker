@@ -1,0 +1,6 @@
+Flask
+textblob
+language-tool-python
+pyspellchecker
+spacy
+torch
